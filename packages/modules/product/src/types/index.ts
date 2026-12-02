@@ -65,3 +65,21 @@ export type FilterableProductOption = Omit<
 export type FilterableProduct = Omit<ProductTypes.ProductDTO, "options"> & {
   options?: FilterableProductOption[] | null
 }
+
+/**
+ * The position of a product's linked options and option values, keyed by
+ * option id and option value id.
+ */
+export type ProductOptionOrder = {
+  options: Map<string, number>
+  values: Map<string, number>
+}
+
+/**
+ * A product option and product pair to link, at the given position among the
+ * product's options. Without a rank, the option is placed last.
+ */
+export type ProductOptionProductPairWithRank =
+  ProductTypes.ProductOptionProductPair & {
+    rank?: number
+  }
